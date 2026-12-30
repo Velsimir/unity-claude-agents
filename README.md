@@ -1,8 +1,9 @@
 # Unity Claude Agents — showcase
 
 A curated slice of my personal agent library for [Claude Code](https://claude.com/claude-code),
-built for day-to-day Unity development. The full library is private: 25 agents, 13 skills and
-26 knowledge bases. This repository shows six of them, plus the knowledge they read.
+built for day-to-day Unity development. The full library is private: 48 agents, 45 skills,
+47 knowledge bases and 62 reusable game mechanics. This repository contains six of the agents and
+skills with the knowledge they read, plus clips of what the library can add to a game.
 
 The agents do not chat about Unity. They work inside the Unity Editor through
 [MCP for Unity](https://github.com/CoplayDev/unity-mcp): they create and edit scenes, prefabs and
@@ -10,6 +11,37 @@ ScriptableObjects, read the console, run checks and stop for approval at fixed g
 
 > Agent prompts and knowledge bases are written in Russian, my working language.
 > Everything a reviewer needs to understand the design is in this README.
+
+## Mechanics the agents can add
+
+12 of the 62 mechanics in the library. The scenes are built from simple shapes, and the mechanic's own
+code runs in each one. An agent copies a mechanic into the project, connects it to the saves, UI and
+economy that are already there, and checks it in Play Mode.
+
+<table>
+<tr>
+<td width="33%" valign="top"><img src="assets/mechanics/orbital-weapons.webp" alt="Orbital weapons" width="100%"><br><b>Orbital weapons</b><br>Guns circle the hero and fire on their own. A new gun joins the ring.</td>
+<td width="33%" valign="top"><img src="assets/mechanics/roguelite-draft.webp" alt="Upgrade draft" width="100%"><br><b>Upgrade draft</b><br>Three upgrades to choose from. The pick lasts until the end of the run.</td>
+<td width="33%" valign="top"><img src="assets/mechanics/draw-path-wall.webp" alt="Draw a wall" width="100%"><br><b>Draw a wall</b><br>Swipe across the ground and a wall grows there. Draw a circle to get a trap.</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><img src="assets/mechanics/node-capture-battle.webp" alt="Tower capture" width="100%"><br><b>Tower capture</b><br>Send troops from your tower. Bring a garrison to zero and the tower is yours.</td>
+<td width="33%" valign="top"><img src="assets/mechanics/merge-grid.webp" alt="Merge grid" width="100%"><br><b>Merge grid</b><br>Drag an item onto its twin and get one item of the next level.</td>
+<td width="33%" valign="top"><img src="assets/mechanics/adjacent-stack-flow.webp" alt="Stack sorting" width="100%"><br><b>Stack sorting</b><br>Same-colour chips flow to neighbouring stacks. A full stack disappears.</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><img src="assets/mechanics/gear-chain.webp" alt="Gear chain" width="100%"><br><b>Gear chain</b><br>Place gears from the motor to the machine. Once it spins, goods come out.</td>
+<td width="33%" valign="top"><img src="assets/mechanics/carry-stack.webp" alt="Carry stack" width="100%"><br><b>Carry stack</b><br>The hero carries a stack of goods and hands over only what each place needs.</td>
+<td width="33%" valign="top"><img src="assets/mechanics/stand-to-pay-zone.webp" alt="Stand to pay" width="100%"><br><b>Stand to pay</b><br>Stand on the pad, coins pour in, and a building goes up.</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><img src="assets/mechanics/cash-pile.webp" alt="Cash pile" width="100%"><br><b>Cash pile</b><br>Customers leave money by the till. Walk up and it flies to your wallet.</td>
+<td width="33%" valign="top"><img src="assets/mechanics/daily-lottery.webp" alt="Daily wheel" width="100%"><br><b>Daily wheel</b><br>One free spin, more for tickets. The multiplier grows with each spin.</td>
+<td width="33%" valign="top"><img src="assets/mechanics/stat-upgrade.webp" alt="Stat upgrade" width="100%"><br><b>Stat upgrade</b><br>Pay to grow stronger. A reset gives the coins back.</td>
+</tr>
+</table>
+
+The clips are here, the mechanic code stays in the private library.
 
 ## Results on real work
 
@@ -34,7 +66,7 @@ ScriptableObjects, read the console, run checks and stop for approval at fixed g
 6. **Generated code answers to the same review as hand-written code.** If I cannot defend it,
    it does not ship.
 
-## What is inside
+## What is inside this repository
 
 | Item | Type | What it does |
 | --- | --- | --- |
@@ -50,6 +82,25 @@ style), `unity-architectures`, `architecture-review`, `leoecs-lite`, `unity-dots
 `gamecraft` (game feel: feedback, motion, graphics, UX, polish), `codegraph`, `unity-plugins`,
 `unity-cli`. Two always-on rules: `codegraph` and `project-claude-md`.
 
+## The whole toolbox
+
+What the full library covers. Only the six items from the table above are published here.
+
+| I want to | Tools | What they do |
+| --- | --- | --- |
+| **Start a project** | `unity-foundation`, `unity-architecture-recon`, `unity-plugin-install` | sets up DI, boot, saves and UI, or works out how an existing project is built |
+| **Add a mechanic** | `unity-mechanic-integrator`, `leoecs-mechanic-integrator`, `unity-mechanic-auditor`, `unity-gameplay-library`, `unity-mechanic-library` | takes a ready mechanic from the library and fits it to the project, or saves a good one for next time |
+| **Try an idea fast** | `threejs-prototyper`, `proto-scaffold`, `proto-smoke`, `game-week` | builds a playable browser prototype with tuning sliders |
+| **Design the game** | `gd-concept`, `gd-economy`, `gd-market`, `gd-teardown`, `gd-review`, `game-producer` | writes the concept, calculates the balance, studies competitors, helps decide whether to continue |
+| **Make art and effects** | `comfyui-artist`, `blender-artist`, `vfx-shader-artist`, `look-upgrader`, `art-director`, `spine-character-rigger`, `meshy-3d-handoff`, `gemini-art-handoff` | makes sprites, 3D models, shaders and Spine rigs, then checks that they look like one game |
+| **Add sound and video** | `game-audio`, `game-video-producer`, `game-video-capture`, `game-video-edit` | makes sounds and music, records gameplay and cuts trailers |
+| **Add multiplayer** | `multiplayer-integrator`, `cheetah-setup`, `photon-setup`, `colyseus-setup`, `multiplayer-smoke` | picks the networking stack, adds rooms by link and tests with several real clients |
+| **Check quality** | `architecture-review`, `leoecs-review`, `dots-review`, `unity-test-writer`, `game-qa`, `unity-perf-doctor`, `slop-audit`, `gauntlet-loop` | reviews code, writes tests, walks through every screen and finds what drops the frame rate |
+| **Make playable ads** | `playworks-playable-foundation`, `playworks-playable-mechanics`, `playable-replica`, `playable-reference-capture` | builds a playable from scratch or from a reference |
+| **Port to a platform** | `poki-port`, `crazygames-port`, `yandex-port`, `vk-port`, `gamepush-port`, `rustore-port`, `galaxy-port` | swaps the SDK, ads, saves and purchases for the ones the platform needs |
+| **Release** | `crazygames-release`, `itch-publish`, `store-publisher`, `store-preflight`, `unity-ci-pipeline`, `ci-release`, `webgl-build-variants` | sets up builds, checks store requirements and fills in the game page |
+| **Run a live game** | `analytics-integrator`, `game-metrics-review`, `ab-test-plan`, `liveops-planner` | adds events, reads the metrics and plans tests and in-game events |
+
 ## How the pieces connect
 
 ```
@@ -61,7 +112,7 @@ unity-architecture-recon ─▶ architecture-review ─▶ integrators / owner
 ```
 
 Items not in this repository (platform porting agents, playable-ad pipeline, art generation in
-ComfyUI and Blender, the reusable mechanics library) are referenced by name in "neighbours"
+ComfyUI and Blender, the code of the mechanics library) are referenced by name in "neighbours"
 sections; their files stay private. Some pointers inside the included files therefore lead to
 paths that are not here.
 
